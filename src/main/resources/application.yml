@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: digital-wallet
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/wallet}
+    username: ${DB_USER:wallet}
+    password: ${DB_PASSWORD:wallet}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  override-with-generic-response: false
+
+wallet:
+  outbox:
+    poll-interval-ms: 1000
+    batch-size: 50
+    max-attempts: 10
