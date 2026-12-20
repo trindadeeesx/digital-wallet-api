@@ -52,7 +52,7 @@ class OutboxIntegrationTest {
                 .satisfies(event -> {
                     assertThat(event.getEventType()).isEqualTo(TransferCompletedEvent.TYPE);
                     assertThat(event.isPublished()).isFalse();
-                    assertThat(event.getPayload()).contains("\"amount\":12.34", transferId.toString());
+                    assertThat(event.getPayload().replace(" ", "")).contains("\"amount\":12.34", transferId.toString());
                 });
 
         relay.relayBatch();
