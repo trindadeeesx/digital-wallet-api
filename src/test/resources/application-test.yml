@@ -1,0 +1,5 @@
+# The database comes from Testcontainers. Tests drive the outbox relay themselves.
+wallet:
+  outbox:
+    poller:
+      enabled: false
